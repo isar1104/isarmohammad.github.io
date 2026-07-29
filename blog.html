@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog | Isar Mohammad</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#0a0a0f', surface: '#15151f', surface2: '#1c1c2a', border: '#27273a',
+            accent: '#a855f7', accentDeep: '#7c3aed', accentSoft: '#c4b5fd',
+            textDim: '#9a9aae', textFaint: '#6b6b82',
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="font-body">
+  <div class="bg-glow"></div>
+
+  <header class="fixed top-0 left-0 right-0 z-40 backdrop-blur-md bg-bg/70 border-b border-border">
+    <nav class="max-w-5xl mx-auto flex items-center justify-between px-6 py-4">
+      <a href="index.html" class="font-display font-semibold tracking-tight text-lg">IM<span class="text-accent">.</span></a>
+      <a href="index.html" class="text-sm text-textDim hover:text-white transition">← Back to portfolio</a>
+    </nav>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-6 pt-32 pb-24">
+    <p class="mono text-accentSoft text-sm mb-4">// posts</p>
+    <h1 class="font-display text-4xl sm:text-5xl font-bold mb-12">Blog</h1>
+
+    <div class="card p-8 text-textDim">
+      <p>No posts yet — check back soon. In the meantime, take a look at my
+        <a href="index.html#projects" class="text-accentSoft hover:underline">projects</a>.</p>
+    </div>
+  </main>
+
+  <footer class="border-t border-border py-8 text-center text-textFaint text-sm">
+    &copy; 2026 Isar Mohammad
+  </footer>
+</body>
+</html>

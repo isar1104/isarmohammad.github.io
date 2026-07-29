@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Isar Mohammad | Portfolio</title>
+  <meta name="description" content="Portfolio of Isar Mohammad, Computer Science student at the University of Twente." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#0a0a0f',
+            surface: '#15151f',
+            surface2: '#1c1c2a',
+            border: '#27273a',
+            accent: '#a855f7',
+            accentDeep: '#7c3aed',
+            accentSoft: '#c4b5fd',
+            textDim: '#9a9aae',
+            textFaint: '#6b6b82',
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+</head>
+
+<body class="font-body">
+  <div class="bg-glow"></div>
+
+  <div id="app">
+
+    <!-- NAV -->
+    <header class="fixed top-0 left-0 right-0 z-40 backdrop-blur-md bg-bg/70 border-b border-border">
+      <nav class="max-w-5xl mx-auto flex items-center justify-between px-6 py-4">
+        <a href="#hero" class="font-display font-semibold tracking-tight text-lg">IM<span class="text-accent">.</span></a>
+        <ul class="hidden sm:flex gap-8 text-sm">
+          <li v-for="link in navLinks" :key="link.id">
+            <a :href="'#' + link.id" class="nav-link" :class="{ active: activeSection === link.id }">{{ link.label }}</a>
+          </li>
+        </ul>
+        <a href="blog.html" class="text-sm text-textDim hover:text-white transition sm:hidden">Blog</a>
+      </nav>
+    </header>
+
+    <!-- Signature packet-route scroll indicator -->
+    <div class="packet-route" aria-hidden="true">
+      <template v-for="(link, i) in navLinks" :key="'hop-' + link.id">
+        <div class="hop">
+          <div class="node" :class="{ passed: passedIndex(i) }" @click="scrollTo(link.id)">
+            <span class="label mono">{{ link.label }}</span>
+          </div>
+          <div class="link" v-if="i < navLinks.length - 1">
+            <div class="fill" :style="{ height: passedIndex(i) ? '100%' : '0%' }"></div>
+          </div>
+        </div>
+      </template>
+    </div>
+
+    <main class="max-w-5xl mx-auto px-6">
+
+      <!-- HERO -->
+      <section id="hero" class="min-h-screen flex flex-col justify-center pt-24">
+        <p class="mono text-accentSoft text-sm mb-4">// hello, world</p>
+        <h1 class="font-display text-5xl sm:text-7xl font-bold leading-[1.05] mb-6">
+          {{ site.name }}
+        </h1>
+        <p class="text-textDim text-lg sm:text-xl max-w-xl mb-2">{{ site.role }}</p>
+        <p class="text-textFaint max-w-xl mb-10">{{ site.tagline }}</p>
+        <div class="flex gap-4">
+          <a href="#projects" class="px-5 py-3 rounded-lg bg-accent hover:bg-accentDeep transition text-sm font-medium">View projects</a>
+          <a href="#contact" class="px-5 py-3 rounded-lg border border-border hover:border-accent transition text-sm font-medium">Get in touch</a>
+        </div>
+      </section>
+
+      <!-- ticker -->
+      <div class="overflow-hidden border-y border-border py-4 mb-24 -mx-6 px-6">
+        <div class="ticker-track mono text-sm text-textFaint">
+          <span v-for="(t, i) in tickerItems.concat(tickerItems)" :key="i" class="flex items-center gap-3 shrink-0">
+            <span class="text-accent">▹</span>{{ t }}
+          </span>
+        </div>
+      </div>
+
+      <!-- ABOUT -->
+      <section id="about" class="mb-32 reveal">
+        <h2 class="font-display text-3xl font-semibold mb-6">
+          <span class="text-accentSoft mono text-lg mr-2"></span>About
+        </h2>
+        <p class="text-textDim max-w-2xl leading-relaxed whitespace-pre-line">{{ site.about }}</p>
+      </section>
+
+      <!-- EDUCATION & HONOURS -->
+      <section id="education" class="mb-32 reveal">
+        <h2 class="font-display text-3xl font-semibold mb-8">
+          <span class="text-accentSoft mono text-lg mr-2"></span>Education &amp; Honours
+        </h2>
+        <div class="space-y-6">
+          <div v-for="edu in site.education" :key="edu.school + edu.degree" class="card p-6">
+            <div class="flex flex-wrap justify-between gap-2 mb-1">
+              <h3 class="font-display text-lg font-semibold">{{ edu.degree }}</h3>
+              <span class="mono text-xs text-textFaint" v-if="edu.period">{{ edu.period }}</span>
+            </div>
+            <p class="text-accentSoft text-sm mb-2">{{ edu.school }}</p>
+            <p class="text-textDim text-sm" v-if="edu.note">{{ edu.note }}</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills" class="mb-32 reveal">
+        <h2 class="font-display text-3xl font-semibold mb-8">
+          <span class="text-accentSoft mono text-lg mr-2"></span>Skills
+        </h2>
+        <div class="grid sm:grid-cols-3 gap-6">
+          <div v-for="(items, category) in site.skills" :key="category" class="card p-6">
+            <h3 class="mono text-sm text-accentSoft uppercase tracking-wide mb-4">{{ category }}</h3>
+            <ul class="space-y-2">
+              <li v-for="item in items" :key="item" class="text-textDim text-sm flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>{{ item }}
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects" class="mb-32 reveal">
+        <h2 class="font-display text-3xl font-semibold mb-8">
+          <span class="text-accentSoft mono text-lg mr-2"></span>Projects
+        </h2>
+        <div class="grid sm:grid-cols-2 gap-6">
+          <div v-for="project in site.projects" :key="project.title" class="card p-6 flex flex-col">
+            <h3 class="font-display text-lg font-semibold mb-2">{{ project.title }}</h3>
+            <p class="text-textDim text-sm leading-relaxed mb-4 flex-1">{{ project.description }}</p>
+            <div class="flex flex-wrap gap-2">
+              <span v-for="tech in project.tech" :key="tech" class="mono text-xs px-2 py-1 rounded bg-surface2 text-accentSoft border border-border">{{ tech }}</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section id="experience" class="mb-32 reveal">
+        <h2 class="font-display text-3xl font-semibold mb-8">
+          <span class="text-accentSoft mono text-lg mr-2"></span>Experience
+        </h2>
+        <div class="space-y-6">
+          <div v-for="job in site.experience" :key="job.role + job.org" class="card p-6">
+            <div class="flex flex-wrap justify-between gap-2 mb-1">
+              <h3 class="font-display text-lg font-semibold">{{ job.role }}</h3>
+              <span class="mono text-xs text-textFaint" v-if="job.period">{{ job.period }}</span>
+            </div>
+            <p class="text-accentSoft text-sm mb-2">{{ job.org }}</p>
+            <p class="text-textDim text-sm">{{ job.description }}</p>
+          </div>
+        </div>
+
+        <!-- languages, tucked under experience -->
+        <div class="mt-10">
+          <h3 class="mono text-sm text-textFaint uppercase tracking-wide mb-4">Languages</h3>
+          <div class="flex flex-wrap gap-3">
+            <span v-for="lang in site.languages" :key="lang.name" class="text-xs px-3 py-1.5 rounded-full border border-border text-textDim">
+              {{ lang.name }} <span class="text-textFaint">· {{ lang.level }}</span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- BLOG teaser -->
+      <!-- <section id="blog" class="mb-32 reveal">
+        <h2 class="font-display text-3xl font-semibold mb-6">
+          <span class="text-accentSoft mono text-lg mr-2"></span>Blog
+        </h2>
+        <a href="blog.html" class="card p-6 flex items-center justify-between group max-w-2xl">
+          <div>
+            <h3 class="font-display text-lg font-semibold mb-1">Read my latest posts</h3>
+            <p class="text-textDim text-sm">Notes on what I'm building and learning.</p>
+          </div>
+          <span class="text-accent text-xl group-hover:translate-x-1 transition">→</span>
+        </a>
+      </section> -->
+
+      <!-- CONTACT -->
+      <section id="contact" class="mb-32 reveal">
+        <h2 class="font-display text-3xl font-semibold mb-6">
+          <span class="text-accentSoft mono text-lg mr-2"></span>Contact
+        </h2>
+        <p class="text-textDim max-w-xl mb-6">
+
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a :href="'mailto:' + site.email" class="px-5 py-3 rounded-lg bg-accent hover:bg-accentDeep transition text-sm font-medium">{{ site.email }}</a>
+          <a v-for="s in site.socials" :key="s.label" :href="s.url" target="_blank" rel="noopener" class="px-5 py-3 rounded-lg border border-border hover:border-accent transition text-sm font-medium">{{ s.label }}</a>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="border-t border-border py-8 text-center text-textFaint text-sm">
+      &copy; {{ year }} {{ site.name }}
+    </footer>
+
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
